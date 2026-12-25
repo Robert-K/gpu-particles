@@ -73,9 +73,9 @@ float3 curlNoise(float3 coord)
     float3 dpdz0 = snoise(coord - dz);
     float3 dpdz1 = snoise(coord + dz);
 
-    float x = dpdy1.z - dpdy0.z + dpdz1.y - dpdz0.y;
-    float y = dpdz1.x - dpdz0.x + dpdx1.z - dpdx0.z;
-    float z = dpdx1.y - dpdx0.y + dpdy1.x - dpdy0.x;
+    float x = (dpdy1.z - dpdy0.z) - (dpdz1.y - dpdz0.y);
+    float y = (dpdz1.x - dpdz0.x) - (dpdx1.z - dpdx0.z);
+    float z = (dpdx1.y - dpdx0.y) - (dpdy1.x - dpdy0.x);
 
     return float3(x, y, z) / EPSILON * 2.0;
 }
